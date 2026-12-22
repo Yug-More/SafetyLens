@@ -1,3 +1,15 @@
+# Competition evidence
+
+**First place at The Executable World Hackathon, September 19, 2026.** [VeloDB, an event co-host](https://www.linkedin.com/posts/velodb_congrats-to-yug-more-sean-aminov-and-abhinav-activity-7508141174105350144-rLF_), explicitly credits Yug More, Sean Aminov and Abhinav GS with first place. [Fig Studio’s partner report](https://www.figstudio.vc/events/executable-world-2026) identifies the team under project #025 and links the [original submission video](https://www.youtube.com/watch?v=8DRMEeQYebk). The project number is a directory identifier.
+
+[Published prize terms](https://luma.com/exruwpkp) specify separate awards within each track, including $25,000 in AWS credits per first-, second- or third-place team. This establishes the offer. The sources reviewed do not establish credit redemption, cash payment, the exact winning track or a single overall ranking across tracks.
+
+[Yug More’s announcement](https://www.linkedin.com/posts/yugmore13_hackathon-artificialintelligence-computervision-activity-7507927503395717120-ArCc) and [Sean Aminov’s portfolio](https://seanaminov.com/) use a participant count that cannot be reconciled with a defined judged field. Fig Studio reports registrations, attendance and project submissions separately. None identifies the number of competitors in the team’s track. The main README omits a denominator.
+
+The award concerns the hackathon project. Detector performance is documented separately in the [frozen evaluation](FINAL_PROJECT_METRICS.md). Its award field, the [archived README](HISTORICAL_README.md) and [earlier screenshot](assets/enhanced/readme-achievement.png) retain the historical wording. The restoration notes below predate the co-host and prize checks and describe an earlier layout.
+
+---
+
 # README restoration
 
 Source: `178f0f8:README.md` (original main baseline); screenshots introduced by `2345b08`, caption clarification `6ba6896`, award wording `8061193`. These versions and origin/main contain exactly two local image references: `docs/assets/demo/normal-standing.png` and `docs/assets/demo/fall-detected.png`. Both tracked files survived the enhancement unchanged; no asset recreation or generated replacement is needed.

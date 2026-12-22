@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 772" width="364" height="772" font-family="Arial, Helvetica, sans-serif">
+  <title>SafetyLens incident flow</title>
+  <desc>Local pose analysis and a durable clip outbox feed authenticated ingestion. Operators review evidence and cited actions. Only approved actions reach the server simulation. Optional inference has no approval authority.</desc>
+  <rect x="1" y="1" width="362" height="770" rx="13" fill="#091624" stroke="#304456" />
+  <g transform="translate(14 14)">
+    <rect x="0" y="0" width="336" height="176" rx="13" fill="#112337" stroke="#344c60" />
+    <text x="16" y="34" font-size="22" font-weight="700" fill="#65e7d1" >01   Camera worker</text>
+    <text x="16" y="66" font-size="16" font-weight="400" fill="#f4f8fc" >OpenCV · camera or recording</text><text x="16" y="95" font-size="16" font-weight="400" fill="#f4f8fc" >MediaPipe pose → temporal rules</text><text x="16" y="124" font-size="16" font-weight="400" fill="#f4f8fc" >SHA-256 clip + UUID → SQLite outbox</text><text x="16" y="153" font-size="16" font-weight="400" fill="#65e7d1" >Optional classifier · offline PPE study</text>
+    <path d="M168 180V203M162 197L168 203L174 197" fill="none" stroke="#65e7d1" stroke-width="3"/>
+  </g><g transform="translate(14 221)">
+    <rect x="0" y="0" width="336" height="176" rx="13" fill="#112337" stroke="#344c60" />
+    <text x="16" y="34" font-size="22" font-weight="700" fill="#65e7d1" >02   FastAPI</text>
+    <text x="16" y="66" font-size="16" font-weight="400" fill="#f4f8fc" >Verify device, UUID and checksum</text><text x="16" y="95" font-size="16" font-weight="400" fill="#f4f8fc" >SQLAlchemy · SQLite or PostgreSQL</text><text x="16" y="124" font-size="16" font-weight="400" fill="#f4f8fc" >Lexical search → cited procedure</text><text x="16" y="153" font-size="16" font-weight="400" fill="#65e7d1" >Optional multimodal interpretation</text>
+    <path d="M168 180V203M162 197L168 203L174 197" fill="none" stroke="#65e7d1" stroke-width="3"/>
+  </g><g transform="translate(14 428)">
+    <rect x="0" y="0" width="336" height="176" rx="13" fill="#112337" stroke="#896840" />
+    <text x="16" y="34" font-size="22" font-weight="700" fill="#ffc270" >03   Next.js console</text>
+    <text x="16" y="66" font-size="16" font-weight="400" fill="#f4f8fc" >Review the clip and confirm or reject</text><text x="16" y="95" font-size="16" font-weight="400" fill="#f4f8fc" >Check citations and select actions</text><text x="16" y="124" font-size="16" font-weight="400" fill="#f4f8fc" >Manager or administrator approval</text><text x="16" y="153" font-size="16" font-weight="400" fill="#ffc270" >Separate execution confirmation</text>
+    <path d="M168 180V203M162 197L168 203L174 197" fill="none" stroke="#ffc270" stroke-width="3"/>
+  </g>
+  <rect x="14" y="635" width="336" height="123" rx="13" fill="#123037" stroke="#336865" />
+  <text x="30" y="670" font-size="22" font-weight="700" fill="#65e7d1" >04   Server simulation</text>
+  <text x="30" y="703" font-size="16" font-weight="400" fill="#f4f8fc" >Record results without dispatch</text>
+  <text x="30" y="732" font-size="16" font-weight="400" fill="#f4f8fc" >Audit history · PDF report · incident CSV</text>
+</svg>
