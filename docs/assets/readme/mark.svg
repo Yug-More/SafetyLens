@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <title>SafetyLens shield and lens</title>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#0d1b2a" stroke="#385364" stroke-width="2"/>
+  <path d="M32 10Q41 16 51 17V29Q51 45 32 55Q13 45 13 29V17Q23 16 32 10Z" stroke="#5eead4" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="30" r="10" stroke="#edf6ff" stroke-width="3.5"/>
+  <circle cx="32" cy="30" r="4" fill="#ffbd55"/>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1062 608" width="1062" height="608" font-family="Arial, Helvetica, sans-serif">
+  <title>SafetyLens incident flow</title>
+  <desc>Local pose analysis and a durable clip outbox feed authenticated ingestion. Operators review evidence and cited actions. Only approved actions reach the server simulation. Optional inference has no approval authority.</desc>
+  <rect x="1" y="1" width="1060" height="606" rx="13" fill="#091624" stroke="#304456" />
+  <g transform="translate(20 20)">
+    <rect x="0" y="0" width="314" height="398" rx="13" fill="#112337" stroke="#344c60" />
+    <path transform="translate(260 23) scale(1.35)" fill="none" d="M2 5H17V19H2ZM17 10L23 6V18L17 14" stroke="#65e7d1" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="21" y="32" font-size="15" font-weight="700" fill="#65e7d1" letter-spacing="1.1">01   /   LOCAL DEVICE</text>
+    <text x="21" y="66" font-size="26" font-weight="700" fill="#f4f8fc" >Camera worker</text>
+    <path d="M21 85H293" stroke="#3d5267"/>
+    <path d="M24 112V260" stroke="#46657a" stroke-width="2"/>
+
+    <circle cx="24" cy="112" r="5" fill="#65e7d1"/>
+    <text x="41" y="119" font-size="20" font-weight="700" fill="#f4f8fc" >Camera or recording</text>
+    <text x="41" y="145" font-size="18" font-weight="400" fill="#bccdda" >OpenCV frame sampling</text>
+    <circle cx="24" cy="186" r="5" fill="#65e7d1"/>
+    <text x="41" y="193" font-size="20" font-weight="700" fill="#f4f8fc" >MediaPipe pose</text>
+    <text x="41" y="219" font-size="18" font-weight="400" fill="#bccdda" >Temporal fall rules</text>
+    <circle cx="24" cy="260" r="5" fill="#65e7d1"/>
+    <text x="41" y="267" font-size="20" font-weight="700" fill="#f4f8fc" >Clip + event UUID</text>
+    <text x="41" y="293" font-size="18" font-weight="400" fill="#bccdda" >SHA-256 · SQLite outbox</text>
+    <rect x="14" y="315" width="286" height="69" rx="13" fill="#0b1a2a" stroke="#56788e" stroke-dasharray="5 4"/>
+    <text x="27" y="342" font-size="18" font-weight="700" fill="#65e7d1" >Optional learned classifier</text>
+    <text x="27" y="367" font-size="18" font-weight="400" fill="#bccdda" >Offline ONNX PPE research</text>
+  </g><g transform="translate(374 20)">
+    <rect x="0" y="0" width="314" height="398" rx="13" fill="#112337" stroke="#344c60" />
+    <path transform="translate(260 23) scale(1.35)" fill="none" d="M2 3H22V10H2ZM2 14H22V21H2ZM6 6H8M6 17H8" stroke="#65e7d1" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="21" y="32" font-size="15" font-weight="700" fill="#65e7d1" letter-spacing="1.1">02   /   SERVER</text>
+    <text x="21" y="66" font-size="26" font-weight="700" fill="#f4f8fc" >FastAPI</text>
+    <path d="M21 85H293" stroke="#3d5267"/>
+    <path d="M24 112V260" stroke="#46657a" stroke-width="2"/>
+
+    <circle cx="24" cy="112" r="5" fill="#65e7d1"/>
+    <text x="41" y="119" font-size="20" font-weight="700" fill="#f4f8fc" >Verify delivery</text>
+    <text x="41" y="145" font-size="18" font-weight="400" fill="#bccdda" >Device scope · hash · UUID</text>
+    <circle cx="24" cy="186" r="5" fill="#65e7d1"/>
+    <text x="41" y="193" font-size="20" font-weight="700" fill="#f4f8fc" >Store incident + clip</text>
+    <text x="41" y="219" font-size="18" font-weight="400" fill="#bccdda" >SQLAlchemy · private files</text>
+    <circle cx="24" cy="260" r="5" fill="#65e7d1"/>
+    <text x="41" y="267" font-size="20" font-weight="700" fill="#f4f8fc" >Search procedures</text>
+    <text x="41" y="293" font-size="18" font-weight="400" fill="#bccdda" >Lexical ranking · cited plan</text>
+    <rect x="14" y="315" width="286" height="69" rx="13" fill="#0b1a2a" stroke="#56788e" stroke-dasharray="5 4"/>
+    <text x="27" y="342" font-size="18" font-weight="700" fill="#65e7d1" >Optional multimodal review</text>
+    <text x="27" y="367" font-size="18" font-weight="400" fill="#bccdda" >Upload or reanalysis only</text>
+  </g><g transform="translate(728 20)">
+    <rect x="0" y="0" width="314" height="398" rx="13" fill="#112337" stroke="#896840" />
+    <path transform="translate(260 23) scale(1.35)" fill="none" d="M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6ZM8 12L11 15L17 9" stroke="#ffc270" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="21" y="32" font-size="15" font-weight="700" fill="#ffc270" letter-spacing="1.1">03   /   HUMAN REVIEW</text>
+    <text x="21" y="66" font-size="26" font-weight="700" fill="#f4f8fc" >Next.js console</text>
+    <path d="M21 85H293" stroke="#3d5267"/>
+    <path d="M24 112V260" stroke="#46657a" stroke-width="2"/>
+
+    <circle cx="24" cy="112" r="5" fill="#ffc270"/>
+    <text x="41" y="119" font-size="20" font-weight="700" fill="#f4f8fc" >Open alert</text>
+    <text x="41" y="145" font-size="18" font-weight="400" fill="#bccdda" >Replay the evidence</text>
+    <circle cx="24" cy="186" r="5" fill="#ffc270"/>
+    <text x="41" y="193" font-size="20" font-weight="700" fill="#f4f8fc" >Confirm or reject</text>
+    <text x="41" y="219" font-size="18" font-weight="400" fill="#bccdda" >Rejection blocks approval</text>
+    <circle cx="24" cy="260" r="5" fill="#ffc270"/>
+    <text x="41" y="267" font-size="20" font-weight="700" fill="#f4f8fc" >Review cited steps</text>
+    <text x="41" y="293" font-size="18" font-weight="400" fill="#bccdda" >Select actions for approval</text>
+    <rect x="14" y="315" width="286" height="69" rx="13" fill="#302823" stroke="#bc8741" />
+    <text x="27" y="342" font-size="18" font-weight="700" fill="#ffc270" >Manager or administrator</text>
+    <text x="27" y="367" font-size="18" font-weight="400" fill="#bccdda" >Approve, then confirm run</text>
+  </g>
+  <path d="M340 219H367M360 212L367 219L360 226M694 219H721M714 212L721 219L714 226" fill="none" stroke="#65e7d1" stroke-width="3"/>
+  <path d="M885 421V450M878 443L885 450L892 443" fill="none" stroke="#ffc270" stroke-width="3"/>
+  <g transform="translate(20 454)">
+    <rect x="0" y="0" width="1022" height="94" rx="13" fill="#123037" stroke="#336865" />
+    <text x="20" y="30" font-size="15" font-weight="700" fill="#65e7d1" letter-spacing="1.2">04   /   SERVER</text>
+    <text x="20" y="65" font-size="24" font-weight="700" fill="#f4f8fc" >Simulation only</text>
+    <text x="354" y="41" font-size="20" font-weight="700" fill="#f4f8fc" >Record approved actions</text>
+    <text x="354" y="69" font-size="18" font-weight="400" fill="#bccdda" >No external dispatch</text>
+    <text x="712" y="41" font-size="20" font-weight="700" fill="#f4f8fc" >Audit history</text>
+    <text x="712" y="69" font-size="18" font-weight="400" fill="#bccdda" >PDF report · incident CSV</text>
+  </g>
+  <text x="24" y="584" font-size="18" font-weight="400" fill="#bccdda" >Incident metadata in SQLite or PostgreSQL     /     Evidence files in protected storage</text>
+</svg>

@@ -1,8 +1,14 @@
 # Camera pipeline
 
+## From the local quick start
+
+The dashboard runs independently of the detector. Install the [detector environment and pose model](REPRODUCIBILITY.md) on the worker host. The generated environment already contains the camera encryption key and a device token. Keep them private.
+
+For a new camera, replace the example `cam-03` in `DETECTOR_CAMERA_IDS` in the private environment file with the authorized camera ID, or explicitly list the cameras this device may use. In the same shell as the [quick start](../README.md#run-locally), apply the change with `safetylens_compose up --wait --no-deps backend`. For a local worker, export only the token from that generated file with `export DETECTOR_API_TOKEN="$(sed -n 's/^DETECTOR_API_TOKEN=//p' "$config")"` in a shell with tracing disabled. Unset it when finished.
+
 ## Register and configure
 
-Sign in as administrator, open Cameras & Zones, and register name, location, facility/zone labels, source type, private source, enabled detectors, sampling FPS, PPE requirements and pre/post/retention settings. Set `CAMERA_ENCRYPTION_KEY` server-side before storing a source. Generate a Fernet key locally with `python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())'`; keep it outside Git and back it up securely. Losing it makes stored sources unreadable.
+Sign in as administrator, open Cameras & Zones, and register name, location, facility/zone labels, source type, private source, enabled detectors, sampling FPS, PPE requirements and pre/post/retention settings. For host installs, set a private Fernet key as `CAMERA_ENCRYPTION_KEY` before storing a source. Back it up securely outside Git. Losing it makes stored sources unreadable.
 
 Source types: webcam index, RTSP/network URL, recorded replay or explicitly labeled simulator. Sources execute on the device running the worker, not in the API container. Facility/zone labels group cameras; independent facility entities/floor-plan management are not implemented.
 
@@ -14,10 +20,9 @@ Set the same strong `DETECTOR_API_TOKEN` on server and worker, and set server `D
 PYTHONPATH=detector/src detector/.venv/bin/python -m safetylens_detector.worker \
   --backend http://127.0.0.1:8000 --camera-ids CAMERA_UUID \
   --pose-model /path/pose_landmarker_lite.task --state-dir detector/events/worker
-# Add --ppe-manifest /path/ppe.json only after model/license review.
 ```
 
-The worker supports up to four cameras/process, one pose/person per camera. Camera configuration is rechecked approximately every 30 seconds; active evidence capture finishes before reconfiguration. Stream failures trigger bounded exponential reconnection. Slow inference samples fewer frames rather than building an unbounded queue. PPE inference currently shares the camera inference loop; its measured cost must be considered before enabling multiple cameras.
+The worker supports up to four cameras/process, one pose per camera by default. Camera configuration is rechecked approximately every 30 seconds; active evidence capture finishes before reconfiguration. Stream failures trigger bounded exponential reconnection. Slow inference samples fewer frames rather than building an unbounded queue. The worker rejects local PPE detection. Use the [offline diagnostic](PPE_EVALUATION.md) for appearance research.
 
 Every completed event has its own UUID and explicit clip-relative offset. Failed delivery remains on disk; a sender restart retries pending events after lease/backoff. Backend UUID uniqueness prevents ordinary repeated imports. Permanent HTTP errors block the delivery for operator investigation. Outbox defaults: 1000 active events, 500 MB clip storage, 24-hour acknowledged retention. Capacity exhaustion halts that camera and retains evidence; pending events are not silently discarded. Partial captures on shutdown remain a limitation; clips are enqueued only when complete.
 
@@ -37,7 +42,7 @@ Per-camera evidence periods are enforced by explicit administrator retention run
 
 The policy now accepts `pose_region` as normalized `[x1,y1,x2,y2]`, editable in the camera form. Blank means full frame. Apply a region only to a known calibrated source; UR Fall composite depth/RGB clips use `[0.5,0,1,1]` to isolate RGB. Pose coordinates are relative to that region, while full raw evidence is preserved. No automatic selection of a favorable body region occurs.
 
-Finite replays now finish once at EOF, instead of restarting and producing new incident UUIDs. Pending windows finalize with explicit truncation limitations; a final delivery attempt handles short replays that finish before the transport tick. Fixed replay sampling now matches the offline evaluator's schedule. PPE preview overlays render actual detected boxes/association status; the reference model is excluded from deployment after poor labeled results and unresolved licensing. Continuous real-camera interruption/fleet testing remains outstanding.
+Finite replays now finish once at EOF, instead of restarting and producing new incident UUIDs. Pending windows finalize with explicit truncation limitations; a final delivery attempt handles short replays that finish before the transport tick. Fixed replay sampling now matches the offline evaluator's schedule. The [offline PPE tool](../detector/src/safetylens_detector/ppe_image.py) can render appearance boxes separately. Continuous real-camera interruption/fleet testing remains outstanding.
 
 ## Final hardening status
 

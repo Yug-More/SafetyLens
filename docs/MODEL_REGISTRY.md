@@ -1,3 +1,18 @@
+# Model and data provenance
+
+The application, dependencies, research datasets and model files have separate terms. The repository has no top-level application license. The [vendored shadcn stylesheet](../frontend/src/styles/vendor/shadcn/LICENSE.md) retains its MIT notice.
+
+| Component | Source and scope |
+| --- | --- |
+| Default pose | [MediaPipe code](https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE) uses Apache-2.0. Obtain [Pose Landmarker Lite](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) separately and check the [pinned digest](REPRODUCIBILITY.md). Code licensing alone does not establish rights to repackage weights. |
+| Fall research | [UR Fall Detection Dataset](https://fenix.ur.edu.pl/~mkepski/ds/uf.html) by Bogdan Kwolek and Michal Kepski, University of Rzeszow, CC BY-NC-SA 4.0, noncommercial academic use. See the [recording manifest](evaluation/research/urfall-manifest.json) and [learned checkpoint freeze](evaluation/research/model-freeze.json). |
+| PPE research | [SH17 authors](https://github.com/ahmadmughees/SH17dataset) specify CC BY-NC-SA 4.0. The [evaluated YOLOv8n export](evaluation/research/sh17-model-manifest.json) records AGPL-3.0 export/code metadata. Nine of the 17 source classes are mapped for appearance diagnostics. Review [corrected results and restrictions](PPE_EVALUATION.md) before reuse. |
+| Demonstrations | The [current walkthrough](assets/readme/README.md) uses original synthetic input. The [original staged screenshots](HISTORICAL_README.md) and [earlier research captures](assets/enhanced/README.md) have separate provenance. No permission to republish the underlying footage is assumed. |
+
+The reference candidates below are historical. The [corrected SH17 evaluation](PPE_EVALUATION.md) supersedes their withdrawn equipment scores.
+
+---
+
 > **November 8 correction:** historical PPE equipment metrics in this document used a mis-mapped mirror category order and are withdrawn. Person and fall metrics are unaffected. See [PPE_EVALUATION.md](PPE_EVALUATION.md) for independently verified semantics and corrected results; [FINAL_VALIDATION_REPORT.md](FINAL_VALIDATION_REPORT.md) is the current status. Historical findings remain below for traceability.
 
 # External model manifests
